@@ -1,24 +1,29 @@
-# ipq806x Linux 7.3 build notes
+# ipq806x Linux 7.4 build notes
 
 This file documents the out-of-tree packages that do not build against
-Linux 7.3 on ipq806x, and the patches used to make them work.
-**Compile-tested subtargets (`CONFIG_TESTING_KERNEL=y`; seed config used):**
+Linux 7.4 on ipq806x, and the patches used to make them work.
+**Compile-tested against Linux 7.4-rc5 with these seeds:**
 - `generic` — `knowngood.config`.
+
+**Additional known-good device seeds (not compile-tested on 7.4):**
 - `chromium` — `knowngood2.config`.
 
 ## Kernel and target prerequisites
 
-The following target changes were made to enable a Linux 7.3 build for ipq806x:
+The following target changes were made to enable a Linux 7.4 build for ipq806x:
 
 - `target/linux/ipq806x/Makefile`
-  - `KERNEL_TESTING_PATCHVER:=7.3` added to enable 7.3 kernel builds.
-- `target/linux/ipq806x/patches-7.3`
-  - 4 outdated backports removed (now upstream in 7.3 or versioned backports):
+  - `KERNEL_TESTING_PATCHVER:=7.4` added to enable 7.4 kernel builds.
+- `target/linux/ipq806x/patches-7.4`
+  - 7 outdated backports removed (now upstream in 7.4 or versioned backports):
     `001-01-v6.19-err.h-add-INIT_ERR_PTR-macro.patch`,
     `001-02-v6.19-soc-qcom-smem-better-track-SMEM-uninitialized-state.patch`,
     `002-v6.19-cpufreq-qcom-nvmem-add-compatible-fallback-for-ipq80.patch`,
+    `300-net-stmmac-honour-Rx-checksum-errors-in-the-AF_XDP-z.patch`,
+    `301-net-stmmac-dwmac1000-don-t-discard-frames-with-only-.patch`,
+    `302-net-stmmac-dwmac1000-stop-hardware-from-dropping-che.patch`,
     `903-net-stmmac-force-name-from-dt-alias.patch`.
-  - 10 patches refreshed to apply cleanly on 7.3 against the generic backport/pending/hack set:
+  - 10 patches refreshed to apply cleanly on 7.4 against the generic backport/pending/hack set:
     `102-mtd-rootfs-conflicts-with-OpenWrt-auto-mounting.patch`,
     `107-10-ARM-dts-qcom-add-saw-for-l2-cache-and-kraitcc-for.patch`,
     `107-13-ARM-dts-qcom-add-opp-table-for-cpu-and-l2-for-ipq.patch`,
@@ -30,8 +35,8 @@ The following target changes were made to enable a Linux 7.3 build for ipq806x:
     `901-02-ARM-decompressor-add-option-to-ignore-MEM-ATAGs.patch`,
     `902-ARM-decompressor-support-for-ATAGs-rootblock-parsing.patch`.
 
-- `target/linux/ipq806x/config-7.3`
-  - 192 new defaults appended to config-7.3 (unique `CONFIG_*` symbols added in 4/4).
+- `target/linux/ipq806x/config-7.4`
+  - 209 new defaults appended to config-7.4 (unique `CONFIG_*` symbols added in 4/4).
 
 - `package/kernel/linux/modules/crypto.mk`
   - `kmod-crypto-ghash` `FILES`/`AUTOLOAD` updated for the Linux 7.3
@@ -41,7 +46,7 @@ The following target changes were made to enable a Linux 7.3 build for ipq806x:
 
 ## Feed packages that need patches
 
-The following packages require patches to build against Linux 7.3 on ipq806x:
+The following packages require patches to build against Linux 7.4 on ipq806x:
 
 - **`jool` / `kmod-jool-netfilter`**
   - Failure without patch: `jool_common.ko: symbol 'snmp_fold_field' undefined`
@@ -93,16 +98,17 @@ Two separate API changes are handled:
 
 ## Materialising the feed patches
 
-The `target/linux/generic/hack-7.3/*-kernel-7.3.patch` files are
+The `target/linux/generic/hack-7.4/*-kernel-7.4.patch` files are
 meta-patches. They create the actual feed patch files listed above and
 must be applied once to the OpenWrt tree:
 
 ```sh
 for p in \
-    target/linux/generic/hack-7.3/jool-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/libpfring-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/netatop-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/xtables-addons-kernel-7.3.patch; do
+    target/linux/generic/hack-7.4/jool-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/libpfring-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/netatop-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/xtables-addons-kernel-7.4.patch; do
     patch -p1 -N < "$p" || true
 done
 ```
+
