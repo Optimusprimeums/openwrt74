@@ -1,19 +1,20 @@
-# rockchip Linux 7.3 build notes
+# rockchip Linux 7.4 build notes
 
 This file documents the out-of-tree packages that do not build against
-Linux 7.3 on rockchip, and the patches used to make them work.
-**Compile-tested subtargets (`CONFIG_TESTING_KERNEL=y`; seed config used):**
+Linux 7.4 on rockchip, and the patches used to make them work.
+**Compile-tested against Linux 7.4-rc5 with these seeds:**
 - `armv8` — `knowngood.config`.
 - `armv7` — `knowngood2.config`.
 
 ## Kernel and target prerequisites
 
-The following target changes were made to enable a Linux 7.3 build for rockchip:
+The following target changes were made to enable a Linux 7.4 build for rockchip:
 
 - `target/linux/rockchip/Makefile`
-  - `KERNEL_TESTING_PATCHVER:=7.3` added to enable 7.3 kernel builds.
-- `target/linux/rockchip/patches-7.3`
-  - 108 outdated backports removed (now upstream in 7.3 or versioned backports):
+  - `KERNEL_TESTING_PATCHVER:=7.4` added to enable 7.4 kernel builds.
+
+- `target/linux/rockchip/patches-7.4`
+  - 173 outdated backports removed (now upstream in 7.4 or versioned backports):
     `001-16-v6.19-arm64-dts-rockchip-add-eMMC-CQE-support-for-rk3588.patch`,
     `010-v6.19-arm64-dts-rockchip-add-LinkEase-EasePi-R1.patch`,
     `037-04-v6.19-mmc-sdhci-of-dwcmshc-Add-command-queue-support-for-rockch.patch`,
@@ -37,8 +38,6 @@ The following target changes were made to enable a Linux 7.3 build for rockchip:
     `045-08-v6.19-media-rkvdec-Add-RK3288-variant.patch`,
     `045-09-v6.19-media-rkvdec-Disable-QoS-for-HEVC-and-VP9-on-RK3328.patch`,
     `045-10-v6.19-media-dt-bindings-rockchip-vdec-Add-RK3288-compatible.patch`,
-    `045-15-v7.0-media-v4l2-mem2mem-Add-a-kref-to-the-v4l2_m2m_dev-structure.patch`,
-    `045-16-v7.0-media-verisilicon-Avoid-G2-bus-error-while-decoding-H.264-an.patch`,
     `045-20-v7.0-media-v4l2-core-simplify-v4l2_m2m_register_entity.patch`,
     `045-22-v7.0-media-v4l2-ctrls-Add-hevc_ext_sps_-ls-t_rps-controls.patch`,
     `045-23-v7.0-media-rkvdec-Switch-to-using-structs-instead-of-writel.patch`,
@@ -59,7 +58,6 @@ The following target changes were made to enable a Linux 7.3 build for rockchip:
     `045-38-v7.0-Convert-alloc_obj-family-to-use-the-new-default-GFP_KERNEL-a.patch`,
     `045-40-v7.0-media-rkvdec-Improve-handling-missing-short-long-term-RPS.patch`,
     `045-41-v7.0-media-rkvdec-reduce-excessive-stack-usage-in-assemble_hw_pps.patch`,
-    `045-43-v7.0-media-verisilicon-Fix-kernel-panic-due-to-__initconst-misuse.patch`,
     `045-48-v7.2-media-rkvdec-Introduce-a-global-bitwriter-helper.patch`,
     `045-49-v7.2-media-rkvdec-Use-the-global-bitwriter-instead-of-local-one.patch`,
     `045-50-v7.2-media-rkvdec-common-Drop-bitfields-for-the-bitwriter.patch`,
@@ -98,6 +96,11 @@ The following target changes were made to enable a Linux 7.3 build for rockchip:
     `045-84-v7.2-media-dt-bindings-add-rockchip-rk3588-vicap.patch`,
     `045-85-v7.2-media-rockchip-rkcif-add-support-for-rk3588-vicap-mipi-cap.patch`,
     `045-86-v7.2-media-dt-bindings-rockchip-rk3568-mipi-csi2-add-rk3588-com.patch`,
+    `045-87-v7.3-media-rkvdec-bound-HEVC-tile-loops-and-PPS-id-to-the.patch`,
+    `046-1-v7.2-iommu-Add-verisilicon-IOMMU-driver.patch`,
+    `046-2-v7.2-iommu-vsi-avoid-Wformat-security-warning.patch`,
+    `046-3-v7.2-iommu-vsi-Use-list_for_each_entry.patch`,
+    `046-4-v7.2-arm64-dts-rockchip-Add-verisilicon-IOMMU-node-on-RK3.patch`,
     `052-v6.19-arm64-dts-rockchip-Add-devicetree-for-the-FriendlyElec-Na.patch`,
     `053-v6.19-arm64-dts-rockchip-Fix-SD-card-support-for-RK3576-Na.patch`,
     `070-26-v6.19-arm64-dts-rockchip-Add-PCIe-Gen2x1-controller-for-RK3528.patch`,
@@ -112,23 +115,94 @@ The following target changes were made to enable a Linux 7.3 build for rockchip:
     `074-05-v7.2-arm64-dts-rockchip-Update-vdec-register-blocks-order-on-RK35.patch`,
     `074-06-v7.2-arm64-dts-rockchip-add-mipi-csi-2-receiver-nodes-to-rk3588.patch`,
     `074-07-v7.2-arm64-dts-rockchip-add-vicap-node-to-rk3588.patch`,
+    `075-v7.5-arm64-dts-rockchip-add-maskrom-and-recovery-ADC-buttons-to-Nano.patch`,
+    `076-v7.5-arm64-dts-rockchip-add-maskrom-ADC-button-to-NanoPi-R76S.patch`,
+    `077-01-v7.5-arm64-dts-rockchip-Fix-VCCIO4-VCCIO6-supplies-on-NanoPi-R2S-Plus.patch`,
+    `077-02-v7.5-arm64-dts-rockchip-Enable-SDIO-Wi-Fi-on-NanoPi-R2S-Plus.patch`,
     `101-arm64-dts-rockchip-Add-HINLINK-H28K.patch`,
     `104-phy-rockchip-naneng-combphy-Fix-TX-detect-RX.patch`,
     `113-rock-pi-s-add-led-aliases-and-stop-heartbeat.patch`,
     `130-arm64-dts-rockchip-Update-LED-properties-for-Radxa-ROCK-5-ITX.patch`,
     `134-arm64-dts-rockchip-Update-LED-properties-for-Radxa-ROCK-4D.patch`,
     `139-arm64-dts-rockchip-Update-LED-properties-for-Radxa-ROCK-2.patch`,
+    `143-iommu-vsi-use-a-translated-domain-for-IOMMU-masters.patch`,
+    `145-iommu-vsi-keep-the-runtime-PM-callbacks-without-PM_SLEEP.patch`,
+    `146-01-drm-rockchip-vop2-Mask-POST_BUF_EMPTY-until-the-next.patch`,
+    `146-02-drm-rockchip-vop2-Mask-POST_BUF_EMPTY-in-the-RK3576-.patch`,
+    `147-drm-rockchip-vop2-Use-the-chroma-plane-s-GEM-object.patch`,
     `170-03-dt-bindings-phy-rockchip-inno-usb2phy-add-rv1126.patch`,
+    `172-11-media-rockchip-rkcif-count-the-mipi-capture-errors.patch`,
+    `172-12-media-rockchip-rkcif-restart-the-mipi-dma-when-it.patch`,
+    `172-13-media-rockchip-rkcif-raise-the-mipi-dma-write.patch`,
+    `172-14-media-synopsys-csi2rx-handle-the-error-interrupts.patch`,
+    `172-15-media-rockchip-rkcif-fix-the-mipi-stop-path-locking.patch`,
     `173-02-arm-dts-rockchip-add-i2c-and-spi-controllers-to-rv1126.patch`,
     `180-02-media-rkisp2-add-parameters-output-video-node.patch`,
-    `188-01-dt-bindings-nvmem-rockchip-otp-add-rv1126.patch`.
-  - 50 patches refreshed to apply cleanly on 7.3 against the generic backport/pending/hack set:
+    `181-11-media-rockchip-rkisp2-document-the-awb-gain-width.patch`,
+    `181-13-media-rockchip-rkisp2-stop-readback-fed-capture.patch`,
+    `181-14-media-rockchip-rkisp2-acknowledge-the-ae-lite.patch`,
+    `181-15-media-rockchip-rkisp2-read-the-3a-stats-before-the.patch`,
+    `181-16-media-rockchip-rkisp2-document-the-ccm-identity.patch`,
+    `182-04-arm-dts-rockchip-rv1126-add-the-isp-2-0-device.patch`,
+    `182-07-media-rockchip-rkisp2-restart-the-readback-when.patch`,
+    `184-01-media-rockchip-rkisp2-add-the-ispp-uapi-blocks.patch`,
+    `184-02-dt-bindings-media-rockchip-isp2-add-the-ispp.patch`,
+    `184-03-dt-bindings-media-rockchip-ispp-add-the-rv1126.patch`,
+    `184-04-media-rockchip-rkisp2-add-the-ispp-pipe-mode.patch`,
+    `184-05-media-rockchip-add-the-rv1126-ispp-driver.patch`,
+    `184-06-media-rockchip-ispp-add-the-fec-mem2mem-node.patch`,
+    `184-07-arm-dts-rockchip-rv1126-add-the-ispp-device-node.patch`,
+    `184-08-media-rockchip-rkisp2-add-the-dpcc-params-block.patch`,
+    `184-09-media-rockchip-rkisp2-fix-the-gamma-segments-selection.patch`,
+    `184-10-media-rockchip-rkisp2-document-the-gamma-sample.patch`,
+    `184-11-media-rockchip-rkisp2-add-the-cproc-params-block.patch`,
+    `184-12-media-rockchip-rkisp2-add-the-wdr-params-block.patch`,
+    `184-13-media-rockchip-rkisp2-add-the-gain-map-params-block.patch`,
+    `184-14-media-rockchip-rkisp2-write-the-ispp-pool-compressed.patch`,
+    `184-15-media-rockchip-ispp-take-the-isp-pool-frames-compressed.patch`,
+    `184-16-media-rockchip-ispp-run-the-tnr-on-the-isp-pool-frames.patch`,
+    `188-01-dt-bindings-nvmem-rockchip-otp-add-rv1126.patch`,
+    `190-01-media-dt-bindings-rockchip-Add-RK3568-Video-Decoder-.patch`,
+    `190-02-media-rkvdec-Add-support-for-the-VDPU346-variant.patch`,
+    `190-03-arm64-dts-rockchip-Add-the-vdpu346-Video-Decoders-on.patch`,
+    `191-01-media-rkvdec-vp9-Changing-get_ref_buf-function-name-.patch`,
+    `191-02-media-rkvdec-Move-vp9-functions-to-common-file.patch`,
+    `191-03-media-rkvdec-Add-VP9-support-for-VDPU381-variant.patch`,
+    `192-01-media-rkvdec-Add-VP9-support-for-the-VDPU346-variant.patch`,
+    `193-01-media-rkvdec-Handle-interrupts-without-a-current-con.patch`,
+    `194-01-media-rkvdec-Do-not-keep-the-clocks-enabled-from-pro.patch`,
+    `195-01-media-rkvdec-vdpu346-Limit-HEVC-EXT-SPS-RPS-dimensio.patch`,
+    `195-02-media-rkvdec-vdpu381-Program-the-read-caches.patch`,
+    `195-03-arm64-dts-rockchip-rk356x-Order-vdec-regs-by-address.patch`,
+    `195-04-arm64-dts-rockchip-rk356x-Clock-the-vdec-at-400-MHz.patch`,
+    `195-05-media-rkvdec-vdpu381-vp9-Clear-the-registers-per-fra.patch`,
+    `195-06-media-rkvdec-vdpu381-vp9-Use-rkvdec_schedule_watchdo.patch`,
+    `195-07-media-rkvdec-vdpu381-vp9-Program-the-read-caches.patch`,
+    `196-01-media-rkvdec-hevc-Apply-request-controls-first.patch`,
+    `196-02-media-rkvdec-vdpu383-Complete-refused-HEVC-requests.patch`,
+    `196-03-media-rkvdec-hevc-Bound-the-RPS-reads-by-the-control.patch`,
+    `196-04-media-rkvdec-hevc-Bound-predicted-short-term-RPS-set.patch`,
+    `196-05-media-rkvdec-vdpu381-Refuse-HEVC-jobs-without-RPS-se.patch`,
+    `196-06-media-rkvdec-hevc-Cache-every-short-term-RPS-set.patch`,
+    `196-07-media-rkvdec-hevc-Check-the-RPS-scratch-allocation.patch`,
+    `181-12-media-rockchip-rkisp2-preserve-the-requested.patch`,
+    `182-06-media-rockchip-rkisp2-read-raw-frames-from-vicap.patch`,
+    `182-08-media-rockchip-rkisp2-measure-awb-means-on-the-isp.patch`.
+  - 4 new patches added:
+    `182-04-arm-dts-rockchip-rv1126-add-isp2-0-ispp-and-vicap.patch`,
+    `182-06-media-rockchip-rkisp2-read-raw-frames-from-vicap-on.patch`,
+    `182-07-media-rockchip-rkisp2-measure-awb-means-on-the-isp.patch`,
+    `185-media-rockchip-rkisp2-preserve-the-requested-stride.patch`.
+  - 60 patches refreshed to apply cleanly on 7.4 against the generic backport/pending/hack set:
     `105-nanopi-r4s-sd-signalling.patch`,
     `106-r4s-openwrt-leds.patch`,
     `112-radxa-e25-add-led-aliases-and-stop-heartbeat.patch`,
     `116-arm64-dts-rockchip-Update-LED-properties-for-Radxa-Ro.patch`,
     `120-arm64-dts-rockchip-add-led-aliases-and-stop-heartbeat-for-nanopc-t6.patch`,
+    `124-rock-3b-add-led-aliases-and-stop-heartbeat.patch`,
     `135-drm-rockchip-select-SND_SOC_HDMI_CODEC-for-DW-HDMI-QP.patch`,
+    `136-arm64-dts-rockchip-Update-LED-properties-for-NanoPi-R76S.patch`,
+    `140-arm64-dts-rockchip-add-and-set-buttons-for-NanoPi-M5.patch`,
     `142-iommu-rockchip-translate-DMA-for-IOMMU-masters.patch`,
     `161-01-thermal-rockchip-Change-to-use-bulk-clks.patch`,
     `161-03-arm64-dts-rockchip-Add-TSADC-controller-for-RK3528.patch`,
@@ -142,8 +216,12 @@ The following target changes were made to enable a Linux 7.3 build for rockchip:
     `171-04-arm-dts-rockchip-add-tsadc-and-thermal-zones-to-rv1126.patch`,
     `172-01-dt-bindings-phy-rockchip-inno-csi-dphy-add-rv1126.patch`,
     `172-02-phy-rockchip-inno-csidphy-add-rv1126-support.patch`,
+    `172-03-media-dt-bindings-rockchip-rk3568-vicap-add-rv1126.patch`,
+    `172-04-media-rockchip-rkcif-add-rv1126-vicap-and-lite-support.patch`,
     `172-05-media-dt-bindings-rockchip-rk3568-mipi-csi2-add-rv1126.patch`,
     `172-07-arm-dts-rockchip-add-camera-capture-nodes-to-rv1126.patch`,
+    `172-09-media-rockchip-rkcif-mask-mipi-interrupts-when.patch`,
+    `172-10-media-rockchip-rkcif-feed-the-rv1126-isp-with-raw.patch`,
     `173-01-arm-dts-rockchip-add-i2c-and-spi-pin-groups-to-rv1126.patch`,
     `174-01-cpufreq-dt-platdev-add-rv1126-to-the-allowlist.patch`,
     `174-02-arm-dts-rockchip-add-cpu-opps-and-cooling-to-rv1126.patch`,
@@ -162,7 +240,8 @@ The following target changes were made to enable a Linux 7.3 build for rockchip:
     `180-03-media-rkisp2-add-statistics-capture-video-node.patch`,
     `180-05-arm64-dts-rockchip-add-isp-nodes-to-rk3588.patch`,
     `182-01-iommu-rockchip-map-the-mmu-registers-non-exclusively.patch`,
-    `182-04-arm-dts-rockchip-rv1126-add-isp2-0-ispp-and-vicap.patch`,
+    `182-05-media-rockchip-rkisp2-add-support-for-the-rv1126-isp.patch`,
+    `183-03-media-platform-rockchip-add-rkvenc-v1-encoder-driver.patch`,
     `183-04-arm-dts-rockchip-rv1126-add-the-rkvenc-video-encoder.patch`,
     `183-06-media-rockchip-rkvenc-add-frequency-scaling-and.patch`,
     `183-07-arm-dts-rockchip-rv1126-add-the-rkvenc-operating.patch`,
@@ -172,14 +251,16 @@ The following target changes were made to enable a Linux 7.3 build for rockchip:
     `189-02-pmdomain-rockchip-add-rv1126-npu-domain.patch`,
     `189-03-arm-dts-rockchip-add-rv1126-npu-power-domain.patch`,
     `400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch`,
-    `400-3-arm64-dts-rockchip-Improve-LEDs-on-NanoPi-R6C-R6S.patch`.
+    `400-3-arm64-dts-rockchip-Improve-LEDs-on-NanoPi-R6C-R6S.patch`,
+    `401-1-nanopi-r6-show-boot-status-on-system-led.patch`,
+    `401-2-nanopi-r6-reset-button.patch`.
 
-- `target/linux/rockchip/config-7.3`
-  - 448 new defaults appended to config-7.3 (unique `CONFIG_*` symbols added in 4/4).
+- `target/linux/rockchip/*/config-7.4`
+  - 461 new defaults appended to config-7.4 (unique `CONFIG_*` symbols added in 4/4).
 
 ## Feed packages that need patches
 
-The following feed packages require patches to build against Linux 7.3 on rockchip:
+The following feed packages require patches to build against Linux 7.4 on rockchip:
 
 - **`jool` / `kmod-jool-netfilter`**
   - Failure without patch: `jool_common.ko: symbol 'snmp_fold_field' undefined`
@@ -191,11 +272,11 @@ The following feed packages require patches to build against Linux 7.3 on rockch
   - Location: `feeds/packages/libs/libpfring/patches/`
 - **`netatop` / `kmod-netatop`**
   - Failure without patch: implicit declaration of `strncpy`; missing `<linux/string.h>`
-  - Patch: `200-kernel-7.3-string-api.patch`
+  - Patch: `200-kernel-7.4-string-api.patch`
   - Location: `feeds/packages/admin/netatop/patches/`
 - **`xtables-addons` / `kmod-nf-nathelper-rtsp`**
   - Failure without patch: removed `strncpy`; `nf_conntrack_helper.tuple` removed; new `nf_conntrack_helper_register()` signature
-  - Patch: `700-kernel-7.3-string-api.patch`, `701-rtsp-kernel-helper-api.patch`
+  - Patch: `700-kernel-7.4-string-api.patch`, `701-rtsp-kernel-helper-api.patch`
   - Location: `feeds/packages/net/xtables-addons/patches/`
 
 ### jool
@@ -205,35 +286,37 @@ per-CPU fold in `jstat_query()` using the existing inline `snmp_get_cpu_field`.
 
 ### libpfring / PF_RING
 
-Linux 7.3 uses `struct sockaddr_unsized *` for the socket `bind` callback.
-The patch keeps the old prototype for older kernels and uses the new one on 7.3.
+Linux 7.4 uses `struct sockaddr_unsized *` for the socket `bind` callback.
+The patch keeps the old prototype for older kernels and uses the new one on 7.4.
 
 ### netatop
 
-Linux 7.3 removed the legacy string helpers used by the module. The patch
+Linux 7.4 removed the legacy string helpers used by the module. The patch
 includes `<linux/string.h>` and replaces `strncpy` with `memcpy_and_pad()`.
 
 ### xtables-addons
 
 Two separate API changes are handled:
 
-- `700-kernel-7.3-string-api.patch` replaces removed `strncpy` usage.
+- `700-kernel-7.4-string-api.patch` replaces removed `strncpy` usage.
 - `701-rtsp-kernel-helper-api.patch` adapts to the new `nf_conntrack_helper`
   layout (`nfproto` / `l4proto` instead of `tuple`) and the new
   `nf_conntrack_helper_register(helper, &ptr)` signature.
 
 ## Materialising the feed patches
 
-The `target/linux/generic/hack-7.3/*-kernel-7.3.patch` files are meta-patches.
+The `target/linux/generic/hack-7.4/*-kernel-7.4.patch` files are meta-patches.
 They create the actual feed patch files listed above and must be applied once
 to the OpenWrt tree:
 
 ```sh
 for p in \
-    target/linux/generic/hack-7.3/jool-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/libpfring-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/netatop-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/xtables-addons-kernel-7.3.patch; do
+    target/linux/generic/hack-7.4/jool-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/libpfring-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/netatop-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/xtables-addons-kernel-7.4.patch; do
     patch -p1 -N < "$p" || true
 done
 ```
+
+
