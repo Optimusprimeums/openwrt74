@@ -3,12 +3,11 @@
 This file documents the out-of-tree packages that do not build against
 Linux 7.4 on apm821xx, and the patches used to make them work.
 
-**Device-selected seeds (`CONFIG_TESTING_KERNEL=y`; not compile-tested on 7.4):**
+**Compile-tested against Linux 7.4-rc5 with these seeds:**
 - `nand` — `knowngood.config`.
-- `sata` — `knowngood2.config`.
 
-No Linux 7.4 compile test was run for apm821xx: verification was limited to
-an explicit patch replay and a non-compiling Kconfig oldconfig sweep.
+**Additional known-good device seeds (not compile-tested on 7.4):**
+- `sata` — `knowngood2.config`.
 
 ## Kernel and target prerequisites
 
@@ -17,10 +16,17 @@ The following target changes were made to enable a Linux 7.4 build for apm821xx:
 - `target/linux/apm821xx/Makefile`
   - `KERNEL_TESTING_PATCHVER:=7.4` added to enable 7.4 kernel builds.
 - `target/linux/apm821xx/patches-7.4`
-  - No target patches were added or removed for 7.4 (initial copy from 7.3).
+  - 4 outdated backports removed (now upstream in 7.4 or versioned backports):
+    `700-net-ibm-emac-Clear-MAL-descriptors-without-memset.patch`,
+    `710-net-ibm_emac-Use-napi_gro_receive-for-Rx-packets.patch`,
+    `711-v7.4-net-ibm-emac-size-RX-buffers-for-the-MTU.patch`,
+    `712-net-ibm-emac-use-page_pool-for-RX-buffers.patch`.
+  - 2 patches refreshed to apply cleanly on 7.4 against the generic backport/pending/hack set:
+    `301-fix-memory-map-wndr4700.patch`,
+    `910-dma-direct-Clear-pages-before-coherent-remap.patch`.
 
 - `target/linux/apm821xx/config-7.4`
-  - 0 new defaults appended to config-7.4 (unique `CONFIG_*` symbols added in 4/4).
+  - 95 new defaults appended to config-7.4 (unique `CONFIG_*` symbols added in 4/4).
 
 ## Feed packages that need patches
 
@@ -82,3 +88,4 @@ for p in \
     patch -p1 -N < "$p" || true
 done
 ```
+
