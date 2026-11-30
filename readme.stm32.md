@@ -2,7 +2,7 @@
 
 This file documents the out-of-tree packages that do not build against
 Linux 7.4 on stm32, and the patches used to make them work.
-**Seed configs used (`CONFIG_TESTING_KERNEL=y`; not compile-tested on 7.4):**
+**Compile-tested against Linux 7.4-rc5 with these seeds:**
 - `stm32mp1` — `knowngood.config`.
 
 ## Kernel and target prerequisites
@@ -18,7 +18,7 @@ The following target changes were made to enable a Linux 7.4 build for stm32:
     `910-ARM-dts-stm32-add-missing-eth_wake_irq-interrupt-for.patch`.
 
 - `target/linux/stm32/config-7.4`
-  - 44 new defaults appended to config-7.4 (unique `CONFIG_*` symbols added in 4/4).
+  - 50 new defaults appended to config-7.4 (unique `CONFIG_*` symbols added in 4/4).
 
 ## Feed packages that need patches
 
@@ -80,3 +80,4 @@ for p in \
     patch -p1 -N < "$p" || true
 done
 ```
+
