@@ -2,8 +2,10 @@
 
 This file documents the out-of-tree packages that do not build against
 Linux 7.4 on bmips, and the patches used to make them work.
-**Seed configs used (`CONFIG_TESTING_KERNEL=y`; not compile-tested on 7.4):**
+**Compile-tested against Linux 7.4-rc5 with these seeds:**
 - `bcm6318` — `knowngood.config`.
+
+**Additional known-good device seeds (not compile-tested on 7.4):**
 - `bcm6328` — `knowngood2.config`.
 - `bcm6358` — `knowngood3.config`.
 - `bcm6362` — `knowngood4.config`.
@@ -15,9 +17,9 @@ Linux 7.4 on bmips, and the patches used to make them work.
 The following target changes were made to enable a Linux 7.4 build for bmips:
 
 - `target/linux/bmips/Makefile`
-  - `KERNEL_TESTING_PATCHVER:=7.3` added to enable 7.3 kernel builds.
-- `target/linux/bmips/patches-7.3`
-  - 1 outdated backport removed (now upstream in 7.3 or versioned backports):
+  - `KERNEL_TESTING_PATCHVER:=7.4` added to enable 7.4 kernel builds.
+- `target/linux/bmips/patches-7.4`
+  - 1 outdated backport removed (now upstream in 7.4 or versioned backports):
     `202-mips-bmips-tweak-Kconfig-options.patch`.
   - 10 patches refreshed to apply cleanly on 7.4 against the generic backport/pending/hack set:
     `100-irqchip-add-support-for-bcm6345-style-external-inter.patch`,
@@ -31,8 +33,8 @@ The following target changes were made to enable a Linux 7.4 build for bmips:
     `603-pci-controllers-add-bcm6348-pci-support.patch`,
     `700-leds-add-support-for-Sercomm-MSP430-LED-controller.patch`.
 
-- `target/linux/bmips/config-7.3`
-  - 36 new defaults appended to config-7.3 (unique `CONFIG_*` symbols added in 4/4).
+- `target/linux/bmips/config-7.4`
+  - 43 new defaults appended to config-7.4 (unique `CONFIG_*` symbols added in 4/4).
 
 ## Feed packages that need patches
 
@@ -81,16 +83,17 @@ Two separate API changes are handled:
 
 ## Materialising the feed patches
 
-The `target/linux/generic/hack-7.3/*-kernel-7.3.patch` files are meta-patches.
+The `target/linux/generic/hack-7.4/*-kernel-7.4.patch` files are meta-patches.
 They create the actual feed patch files listed above and must be applied once
 to the OpenWrt tree:
 
 ```sh
 for p in \
-    target/linux/generic/hack-7.3/jool-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/libpfring-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/netatop-kernel-7.3.patch \
-    target/linux/generic/hack-7.3/xtables-addons-kernel-7.3.patch; do
+    target/linux/generic/hack-7.4/jool-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/libpfring-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/netatop-kernel-7.4.patch \
+    target/linux/generic/hack-7.4/xtables-addons-kernel-7.4.patch; do
     patch -p1 -N < "$p" || true
 done
 ```
+
