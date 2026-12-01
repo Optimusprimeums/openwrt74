@@ -35,6 +35,9 @@ but have not been tested with inverted lanes.
 Assisted-by: LLM
 Signed-off-by: Simon Polack <spolack+git@mailbox.org>
 ---
+ drivers/net/phy/realtek/Kconfig        |    1 
+ drivers/net/phy/realtek/realtek_main.c |  174 +++++++++++++++++++++++++++-----
+ 2 files changed, 148 insertions(+), 27 deletions(-)
 
 --- a/drivers/net/phy/realtek/Kconfig
 +++ b/drivers/net/phy/realtek/Kconfig
@@ -60,7 +63,7 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
  #include <linux/delay.h>
  #include <linux/clk.h>
  #include <linux/string_choices.h>
-@@ -164,6 +166,7 @@
+@@ -165,6 +167,7 @@
  #define   RTL822X_VND1_SERDES_INBAND_DISABLE	0x71d0
  #define   RTL822X_VND1_SERDES_INBAND_ENABLE	0x70d0
  #define RTL822X_VND1_SERDES_DATA		0x7589
@@ -68,7 +71,7 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
  
  #define RTL822X_VND2_TO_PAGE(reg)		((reg) >> 4)
  #define RTL822X_VND2_TO_PAGE_REG(reg)		(16 + (((reg) & GENMASK(3, 0)) >> 1))
-@@ -286,6 +289,18 @@
+@@ -287,6 +290,18 @@
  #define RTL8261X_INT_ALDPS_CHG		BIT(9)
  #define RTL8261X_INT_JABBER		BIT(10)
  
@@ -87,7 +90,7 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
  #define RTL8261X_INT_MASK_DEFAULT	(RTL8261X_INT_AUTONEG_DONE | \
  					 RTL8261X_INT_LINK_CHG | \
  					 RTL8261X_INT_AUTONEG_ERROR | \
-@@ -727,18 +742,147 @@ static int rtl8261x_config_aneg(struct p
+@@ -724,18 +739,147 @@ static int rtl8261x_config_aneg(struct p
  	return 0;
  }
  
@@ -238,7 +241,7 @@ Signed-off-by: Simon Polack <spolack+git@mailbox.org>
  }
  
  static int rtl821x_probe(struct phy_device *phydev)
-@@ -2179,30 +2323,6 @@ static int rtl822xb_config_init(struct p
+@@ -2164,30 +2308,6 @@ static int rtl822xb_config_init(struct p
  	return rtl822x_set_serdes_option_mode(phydev, false);
  }
  
