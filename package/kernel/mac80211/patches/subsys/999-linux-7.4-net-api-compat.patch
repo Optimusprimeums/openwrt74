@@ -1,0 +1,35 @@
+Subject: [PATCH] wifi: adapt to Linux 7.4 network APIs
+
+Pass the device network namespace when flushing wireless events and use
+the address-list count accessor introduced by Linux 7.4. Retain the
+existing calls for older target kernels.
+
+---
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -1864,7 +1864,11 @@
+ 		return NOTIFY_DONE;
+ 	}
+ 
++#if LINUX_VERSION_IS_GEQ(7, 4, 0)
++	wireless_nlevent_flush(dev_net(dev));
++#else
+ 	wireless_nlevent_flush();
++#endif
+ 
+ 	return NOTIFY_OK;
+ }
+--- a/net/mac80211/driver-ops.h
++++ b/net/mac80211/driver-ops.h
+@@ -187,7 +187,11 @@
+ {
+ 	u64 ret = 0;
+ 
++#if LINUX_VERSION_IS_GEQ(7, 4, 0)
++	trace_drv_prepare_multicast(local, netdev_hw_addr_list_count(mc_list));
++#else
+ 	trace_drv_prepare_multicast(local, mc_list->count);
++#endif
+ 
+ 	if (local->ops->prepare_multicast)
+ 		ret = local->ops->prepare_multicast(&local->hw, mc_list);
