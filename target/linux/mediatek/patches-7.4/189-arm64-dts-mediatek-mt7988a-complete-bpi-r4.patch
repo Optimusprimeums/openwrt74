@@ -2,6 +2,14 @@ From f7fb27b62f0ef45f94f4ec33c608bfad1c7691b3 Mon Sep 17 00:00:00 2001
 From: Daniel Golle <daniel@makrotopia.org>
 Date: Wed, 26 Jul 2023 14:56:28 +0100
 Subject: [PATCH 32/32] WIP: add BPi-R4
+---
+ .../dts/mediatek/mt7988a-bananapi-bpi-r4-2g5.dts   |    4 +
+ .../dts/mediatek/mt7988a-bananapi-bpi-r4-emmc.dtso |   23 ++++++
+ .../dts/mediatek/mt7988a-bananapi-bpi-r4-rtc.dtso  |   19 +++++
+ .../dts/mediatek/mt7988a-bananapi-bpi-r4-sd.dtso   |   23 ++++++
+ .../boot/dts/mediatek/mt7988a-bananapi-bpi-r4.dts  |    2 
+ .../boot/dts/mediatek/mt7988a-bananapi-bpi-r4.dtsi |   82 ++++++++++++++++++--
+ 6 files changed, 142 insertions(+), 11 deletions(-)
 
 --- a/arch/arm64/boot/dts/mediatek/mt7988a-bananapi-bpi-r4-2g5.dts
 +++ b/arch/arm64/boot/dts/mediatek/mt7988a-bananapi-bpi-r4-2g5.dts
@@ -162,7 +170,24 @@ Subject: [PATCH 32/32] WIP: add BPi-R4
  	reg_1p8v: regulator-1p8v {
  		compatible = "regulator-fixed";
  		regulator-name = "fixed-1.8V";
-@@ -161,10 +184,24 @@
+@@ -67,16 +90,6 @@
+ 	};
+ 
+ 	reserved-memory {
+-		ramoops@42f00000 {
+-			compatible = "ramoops";
+-			reg = <0 0x42f00000 0 0x100000>;
+-			no-map;
+-			record-size = <0x20000>;
+-			console-size = <0x40000>;
+-			ftrace-size = <0x10000>;
+-			pmsg-size = <0x10000>;
+-			ecc-size = <16>;
+-		};
+ 	};
+ 
+ 	/* SFP1 cage (WAN) */
+@@ -161,10 +174,24 @@
  	};
  };
  
@@ -187,7 +212,15 @@ Subject: [PATCH 32/32] WIP: add BPi-R4
  };
  
  &gsw_phy0 {
-@@ -318,6 +355,14 @@
+@@ -261,6 +288,7 @@
+ 				regulator-min-microvolt = <600000>;
+ 				regulator-max-microvolt = <1400000>;
+ 				regulator-boot-on;
++				regulator-always-on;
+ 			};
+ 			buck4 {
+ 				regulator-name = "rt5190a-buck4";
+@@ -318,6 +346,14 @@
  			#size-cells = <0>;
  			reg = <1>;
  		};
@@ -202,7 +235,7 @@ Subject: [PATCH 32/32] WIP: add BPi-R4
  	};
  };
  
-@@ -464,6 +509,32 @@
+@@ -464,6 +500,32 @@
  			reg = <0x0 0x200000>;
  			read-only;
  		};
