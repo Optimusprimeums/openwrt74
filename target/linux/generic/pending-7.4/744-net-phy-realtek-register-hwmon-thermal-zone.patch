@@ -16,9 +16,13 @@ OpenWrt's pending 742. Submit it together with 742 and 743.
 Link: https://lore.kernel.org/netdev/ed20a09c-e275-4124-90b7-8b1ada9fbf91@lunn.ch/
 Signed-off-by: Hleb Shauchenka <me@marleb.org>
 ---
+---
+ drivers/net/phy/realtek/realtek_hwmon.c |    1 +
+ 1 file changed, 1 insertion(+)
+
 --- a/drivers/net/phy/realtek/realtek_hwmon.c
 +++ b/drivers/net/phy/realtek/realtek_hwmon.c
-@@ -55,6 +55,7 @@ static const struct hwmon_ops rtl822x_hw
+@@ -51,6 +51,7 @@
  };
  
  static const struct hwmon_channel_info * const rtl822x_hwmon_info[] = {

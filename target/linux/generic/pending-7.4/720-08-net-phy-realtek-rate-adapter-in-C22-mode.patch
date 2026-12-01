@@ -9,9 +9,13 @@ This is necessary because phylink only handles dynamically switching the
 interface mode if the PHY is connected using Clause-45 MDIO.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+ drivers/net/phy/realtek/realtek_main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 --- a/drivers/net/phy/realtek/realtek_main.c
 +++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -2125,7 +2125,7 @@ static int rtl822x_set_serdes_option_mod
+@@ -2109,7 +2109,7 @@
  		return 0;
  
  	/* determine SerDes option mode */

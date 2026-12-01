@@ -21,6 +21,15 @@ The files which need to be provided are depending on the PHY:
  - RTL8264B 10Gbps PHY
 
 Signed-off-by: Balázs Triszka <info@balika011.hu>
+---
+ drivers/net/phy/realtek/Makefile            |    2 
+ drivers/net/phy/realtek/phy_patch.c         |   35 +
+ drivers/net/phy/realtek/phy_patch.h         |   42 ++
+ drivers/net/phy/realtek/phy_patch_rtl826x.c |  287 +++++++++++
+ drivers/net/phy/realtek/phy_patch_rtl826x.h |   11 
+ drivers/net/phy/realtek/realtek.h           |    8 
+ drivers/net/phy/realtek/realtek_main.c      |  723 +++++++++++++++++++++++++++
+ 7 files changed, 1108 insertions(+)
 
 --- a/drivers/net/phy/realtek/Makefile
 +++ b/drivers/net/phy/realtek/Makefile
@@ -447,7 +456,7 @@ Signed-off-by: Balázs Triszka <info@balika011.hu>
  
  #define RTL8261C_CE_MODEL		0x00
  #define RTL8261D_MODEL			0x81
-@@ -364,6 +367,26 @@ struct rtl8261x_fw_entry {
+@@ -364,6 +367,26 @@
  /* RTL8211E and RTL8211F support up to three LEDs */
  #define RTL8211x_LED_COUNT			3
  
@@ -474,7 +483,7 @@ Signed-off-by: Balázs Triszka <info@balika011.hu>
  MODULE_DESCRIPTION("Realtek PHY driver");
  MODULE_AUTHOR("Johnson Leung");
  MODULE_LICENSE("GPL");
-@@ -3338,6 +3361,125 @@ static int rtl8251b_c45_match_phy_device
+@@ -3322,6 +3345,125 @@
  	return rtlgen_is_c45_match(phydev, RTL_8251B, true);
  }
  
@@ -600,7 +609,7 @@ Signed-off-by: Balázs Triszka <info@balika011.hu>
  static int rtlgen_resume(struct phy_device *phydev)
  {
  	int ret = genphy_resume(phydev);
-@@ -3588,6 +3730,485 @@ static int rtl8365mb_read_status(struct
+@@ -3572,6 +3714,485 @@
  	return genphy_read_status(phydev);
  }
  
@@ -1086,7 +1095,7 @@ Signed-off-by: Balázs Triszka <info@balika011.hu>
  static struct phy_driver realtek_drvs[] = {
  	{
  		PHY_ID_MATCH_EXACT(0x00008201),
-@@ -3949,6 +4570,108 @@ static struct phy_driver realtek_drvs[]
+@@ -3933,6 +4554,108 @@
  		.led_hw_control_get	= rtl8261x_led_hw_control_get,
  		.led_hw_control_set	= rtl8261x_led_hw_control_set,
  		.led_polarity_set	= rtl8261x_led_polarity_set,
