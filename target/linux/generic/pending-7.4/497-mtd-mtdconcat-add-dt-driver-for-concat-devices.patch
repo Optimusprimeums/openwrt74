@@ -31,15 +31,12 @@ probing, preventing unnecessary deferred probes.
 
 Signed-off-by: Bernhard Frauendienst <kernel@nospam.obeliks.de>
 ---
- drivers/mtd/Kconfig                 |   2 +
- drivers/mtd/Makefile                |   3 +
- drivers/mtd/composite/Kconfig       |  12 +++
- drivers/mtd/composite/Makefile      |   6 ++
- drivers/mtd/composite/virt_concat.c | 128 ++++++++++++++++++++++++++++
- 5 files changed, 151 insertions(+)
- create mode 100644 drivers/mtd/composite/Kconfig
- create mode 100644 drivers/mtd/composite/Makefile
- create mode 100644 drivers/mtd/composite/virt_concat.c
+ drivers/mtd/Kconfig                 |    2 +
+ drivers/mtd/Makefile                |    3 +
+ drivers/mtd/composite/Kconfig       |   12 +++
+ drivers/mtd/composite/Makefile      |    6 ++
+ drivers/mtd/composite/virt_concat.c |  127 +++++++++++++++++++++++++++++++++++
+ 5 files changed, 150 insertions(+)
 
 --- a/drivers/mtd/Kconfig
 +++ b/drivers/mtd/Kconfig
@@ -65,7 +62,7 @@ Signed-off-by: Bernhard Frauendienst <kernel@nospam.obeliks.de>
 +menu "Composite MTD device drivers"
 +	depends on MTD!=n
 +
-+config MTD_VIRT_CONCAT
++config MTD_VIRT_CONCAT_OF
 +	tristate "Virtual concat MTD device"
 +	help
 +	  This driver allows creation of a virtual MTD concat device, which
@@ -82,7 +79,7 @@ Signed-off-by: Bernhard Frauendienst <kernel@nospam.obeliks.de>
 +# linux/drivers/mtd/composite/Makefile
 +#
 +
-+obj-$(CONFIG_MTD_VIRT_CONCAT)   += virt_concat.o
++obj-$(CONFIG_MTD_VIRT_CONCAT_OF)   += virt_concat.o
 --- /dev/null
 +++ b/drivers/mtd/composite/virt_concat.c
 @@ -0,0 +1,127 @@
