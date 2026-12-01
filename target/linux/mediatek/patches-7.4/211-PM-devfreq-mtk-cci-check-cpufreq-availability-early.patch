@@ -8,8 +8,9 @@ before touching any regulators.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
- drivers/devfreq/mtk-cci-devfreq.c | 1 +
- 1 file changed, 1 insertions(+), 0 deletions(-)
+ drivers/devfreq/mtk-cci-devfreq.c |   13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
 --- a/drivers/devfreq/mtk-cci-devfreq.c
 +++ b/drivers/devfreq/mtk-cci-devfreq.c
 @@ -4,6 +4,7 @@
@@ -20,3 +21,29 @@ Signed-off-by: Daniel Golle <daniel@makrotopia.org>
  #include <linux/devfreq.h>
  #include <linux/minmax.h>
  #include <linux/module.h>
+@@ -263,6 +264,7 @@
+ 
+ static int mtk_ccifreq_probe(struct platform_device *pdev)
+ {
++	struct cpufreq_policy *policy;
+ 	struct device *dev = &pdev->dev;
+ 	struct mtk_ccifreq_drv *drv;
+ 	struct devfreq_passive_data *passive_data;
+@@ -270,6 +272,17 @@
+ 	unsigned long rate, opp_volt;
+ 	int ret;
+ 
++	/*
++	 * Check if cpufreq is available before touching any regulators.
++	 * The passive governor defers until its parent is registered.
++	 * Enabling the CPU supply before that check would let devres
++	 * disable it when probe defers, potentially hanging the system.
++	 */
++	policy = cpufreq_cpu_get(0);
++	if (!policy)
++		return -EPROBE_DEFER;
++	cpufreq_cpu_put(policy);
++
+ 	drv = devm_kzalloc_obj(dev, *drv);
+ 	if (!drv)
+ 		return -ENOMEM;
